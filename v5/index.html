@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pinstripe and Co. | The Cloth Book (design 5)</title>
+<meta name="description" content="Bespoke suiting for women and men. Choose a cloth to see what it became.">
+<meta property="og:title" content="Pinstripe and Co. | The Cloth Book (design 5)">
+<meta property="og:description" content="Bespoke suiting for women and men. Choose a cloth to see what it became.">
+<meta property="og:image" content="https://findnitai.github.io/pinstripeandco/v5/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Ysabeau"; src: url("fonts/ysabeau.woff2") format("woff2"); font-weight: 1 1000; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+:root { --navy: #293346; --tan: #b56f3a; --ash: #dddbde; --light: #f8f4ef; --pad: clamp(1.5rem, 3.4vw, 4rem); --gap: clamp(6rem, 18vh, 12rem); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; }
+body { margin: 0; color: var(--navy); background: var(--ash); font: 400 clamp(1.2rem, .85rem + .5vw, 1.6rem)/1.5 "Ysabeau", "Gill Sans", "Optima", sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p, figure { margin: 0; }
+h1 { font-size: 1.08em; font-weight: 400; line-height: 1.45; }
+h2 { font-size: clamp(2.1rem, 3.3vw, 3.4rem); font-weight: 300; line-height: 1.12; letter-spacing: -.005em; text-wrap: balance; }
+p { text-wrap: pretty; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-decoration-color: var(--tan); text-underline-offset: .32em; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+[tabindex="-1"]:focus-visible { outline: 0; } /* headings focused by script for screen readers, not controls */
+.logo { display: block; height: auto; }
+
+/* The book */
+.book { display: grid; grid-template-columns: repeat(12, 1fr); --row: max(4.4rem, 10vh); --row: max(4.4rem, 10dvh); grid-template-rows: repeat(16, var(--row)) repeat(4, minmax(var(--row), auto)); }
+.label { grid-area: 1 / 1 / 5 / 6; display: flex; flex-direction: column; justify-content: space-between; padding: var(--pad); }
+.label div { display: flex; justify-content: space-between; align-items: flex-start; }
+.label .logo { width: clamp(12rem, 19vw, 22rem); margin: -.4rem 0 0 -.1rem; }
+.insta { display: grid; place-items: center; width: 44px; height: 44px; margin: -10px; }
+.insta svg { width: 24px; height: 24px; }
+.cloth { position: relative; display: block; overflow: hidden; background: #8a8488; -webkit-tap-highlight-color: transparent; }
+.cloth img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.cloth:focus-visible { outline: 0; } .cloth:focus-visible::after { content: ""; position: absolute; inset: 0; border: 4px solid var(--navy); box-shadow: inset 0 0 0 3px var(--light); }
+.sage { grid-area: 5 / 1 / 11 / 6; } .check { grid-area: 1 / 6 / 7 / 10; } .ochre { grid-area: 1 / 10 / 5 / 13; }
+.plum { grid-area: 7 / 6 / 11 / 10; } .pinstripe { grid-area: 5 / 10 / 11 / 13; }
+.navy { grid-area: 11 / 1 / 17 / 5; } .wine { grid-area: 11 / 5 / 17 / 7; } .ivory { grid-area: 11 / 7 / 17 / 10; } .rust { grid-area: 11 / 10 / 15 / 13; }
+.moss { grid-area: 17 / 5 / 21 / 10; } .teal { grid-area: 15 / 10 / 21 / 13; }
+.first { grid-area: 17 / 1 / 21 / 5; padding: var(--pad); align-self: end; }
+.first h2, .founder h2, .enquire h2 { margin-bottom: 1.5rem; }
+.first p { max-width: 20em; }
+
+/* An open cloth */
+dialog { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--ink); background: none; overflow: hidden; overscroll-behavior: contain; }
+dialog::backdrop { background: none; }
+dialog[open] { display: grid; grid-template-columns: calc(100dvh * 2 / 3) 1fr clamp(44px, 7vw, 130px); }
+.wall { position: fixed; inset: 0; }
+.sheet { position: relative; grid-area: 1 / 1; aspect-ratio: 2 / 3; transform-origin: 0 0; z-index: 2; }
+.sheet img { position: absolute; inset: 0; height: 100%; }
+.sheet .macro { inset: auto; opacity: 0; }
+.words { grid-area: 1 / 2; position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; padding: var(--pad); }
+.words nav { display: flex; justify-content: space-between; gap: 1.5rem; }
+.words nav a, .ask { display: inline-block; padding: .55rem 0; margin: -.55rem 0; }
+.words a { text-decoration-color: currentColor; } .words nav a { text-decoration: none; } .words nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.words h2 { max-width: 12em; font-size: clamp(2.3rem, 4.2vw, 4.4rem); outline: 0; }
+.words p { max-width: 21em; margin: 1.2rem 0 2.2rem; }
+.strip { grid-area: 1 / 3; position: relative; z-index: 1; cursor: pointer; overflow: hidden; }
+.strip img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+
+/* Founder */
+.founder { display: grid; grid-template-columns: repeat(12, 1fr); align-items: center; margin-top: var(--gap); }
+.founder div { grid-column: 1 / 7; padding: 0 var(--pad); }
+.founder h2 { max-width: 13em; } .founder p { max-width: 25em; } .founder p + p { margin-top: 1em; }
+.founder img { grid-column: 8 / 13; }
+
+/* Enquiry */
+.enquire { display: grid; grid-template-columns: repeat(12, 1fr); padding: var(--gap) var(--pad); align-items: start; }
+.enquire > div { grid-column: 1 / 6; } .enquire form { grid-column: 7 / 13; }
+.enquire > div p { max-width: 19.5em; }
+.enquire figure { position: relative; width: min(100%, 24rem); aspect-ratio: 4 / 3; margin-top: 2.2rem; overflow: hidden; }
+.enquire figure img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+[hidden] { display: none !important; }
+form { display: grid; gap: 2rem; }
+label { display: grid; gap: .2rem; }
+input, textarea { width: 100%; padding: .55rem 0; color: inherit; background: none; border: 0; border-bottom: 1px solid #6c7280; border-radius: 0; font: inherit; }
+input:focus, textarea:focus { outline: 0; border-color: var(--navy); box-shadow: 0 1px 0 var(--navy); }
+textarea { min-height: 7.5rem; resize: vertical; }
+.enquire button { justify-self: start; padding: .85rem 2.4rem .95rem; color: var(--light); background: var(--navy); border: 0; border-radius: 0; font: inherit; cursor: pointer; transition: background .25s; }
+.enquire button:hover { background: #18202e; } .enquire button:focus-visible { outline-color: var(--navy); }
+output { display: block; min-height: 1.5em; }
+
+footer { display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding: 0 var(--pad) var(--pad); }
+footer .logo { width: 9.5rem; }
+.follow { display: inline-flex; align-items: center; gap: .9rem; text-decoration: none; } .follow:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.follow svg { width: 40px; height: 40px; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cloth img, .strip img { transition: scale 1.4s cubic-bezier(.2, .7, .2, 1); } .cloth:hover img, .strip:hover img { scale: 1.045; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Upright screens: the photograph sits above its words */
+@media (max-aspect-ratio: 1/1) {
+  dialog[open] { --w: min(100vw - 48px, 42dvh); grid-template-columns: 1fr 48px; grid-template-rows: auto 1fr; overflow-y: auto; }
+  .sheet { width: var(--w); } .words { grid-area: 2 / 1; padding: 1.1rem var(--pad) 1.1rem; gap: 1.5rem; justify-content: flex-start; } .strip { grid-area: 1 / 2 / 3 / 3; }
+  .words p { margin: .7rem 0 1.2rem; }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) { dialog[open] { --w: min(100vw - 48px, 47dvh); } }
+@media (max-aspect-ratio: 1/1) and (max-height: 760px) { dialog[open] { --w: min(100vw - 48px, 34dvh); } .words { gap: 1rem; padding-top: .9rem; } }
+@media (max-width: 900px) {
+  .book { --row: min(16.667vw, 9.5vh); --row: min(16.667vw, 9.5svh); grid-template-columns: repeat(6, 1fr); grid-template-rows: auto repeat(33, var(--row)) auto; grid-auto-rows: auto; }
+  h1 { font-size: 1.25rem; }
+  .label { display: block; grid-area: auto / 1 / auto / 7; padding: 1.6rem var(--pad) 1.9rem; } .label .logo { width: 11.5rem; margin: 0 0 1.7rem; }
+  .sage { grid-area: 2 / 1 / 7 / 7; } .check { grid-area: 7 / 1 / 12 / 5; } .ochre { grid-area: 7 / 5 / 12 / 7; } .pinstripe { grid-area: 12 / 1 / 17 / 4; } .plum { grid-area: 12 / 4 / 17 / 7; }
+  .navy { grid-area: 17 / 1 / 21 / 7; } .wine { grid-area: 21 / 1 / 26 / 3; } .ivory { grid-area: 21 / 3 / 26 / 7; } .rust { grid-area: 26 / 1 / 31 / 4; } .teal { grid-area: 26 / 4 / 31 / 7; } .moss { grid-area: 31 / 1 / 35 / 7; }
+  .first { grid-area: 35 / 1 / 36 / 7; padding: 4rem var(--pad) 0; } .first p { max-width: 26em; }
+  .founder div { grid-column: 1 / 13; grid-row: 2; padding-top: 2.4rem; } .founder img { grid-column: 3 / 13; }
+  .enquire { display: block; } .enquire form { margin-top: 3rem; }
+  footer { flex-direction: column; align-items: flex-start; gap: 2.6rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="book" id="book" aria-label="The cloth book">
+    <header class="label">
+      <div><svg class="logo" role="img" aria-label="Pinstripe and Co." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3712 2096" fill="currentColor"><path fill-rule="evenodd" d="M 821 18 C 793 22, 780 27, 766 39 C 756 47, 746 59, 744 65 C 744 66, 743 68, 742 69 C 742 70, 741 72, 740 75 C 740 77, 739 80, 738 82 C 736 86, 735 1813, 737 1816 C 738 1817, 742 1817, 759 1817 C 775 1817, 779 1817, 780 1816 C 781 1815, 781 1427, 781 953 C 781 94, 781 92, 783 88 C 784 86, 785 84, 785 83 C 785 82, 796 71, 800 68 C 819 55, 844 56, 862 70 C 867 75, 873 82, 873 83 C 873 84, 874 85, 875 86 C 876 88, 877 136, 877 1047 C 877 1575, 878 2007, 878 2008 C 879 2008, 879 2012, 880 2016 C 881 2019, 882 2023, 882 2025 C 883 2026, 884 2028, 884 2029 C 885 2031, 886 2033, 887 2035 C 888 2036, 889 2038, 889 2038 C 889 2039, 890 2040, 891 2041 C 891 2042, 894 2045, 897 2049 C 903 2056, 914 2066, 920 2069 C 936 2077, 944 2080, 958 2081 C 972 2082, 991 2081, 996 2079 C 998 2078, 1000 2077, 1001 2077 C 1002 2077, 1012 2073, 1015 2071 C 1016 2070, 1017 2070, 1019 2069 C 1030 2064, 1054 2040, 1057 2030 C 1057 2029, 1058 2027, 1058 2026 C 1059 2026, 1060 2022, 1061 2018 L 1063 2011 1064 1170 C 1064 380, 1064 329, 1062 328 C 1060 327, 1023 326, 1021 328 C 1020 329, 1020 517, 1020 1166 L 1020 2002 1018 2009 C 1016 2015, 1015 2016, 1009 2023 C 1006 2026, 998 2032, 996 2032 C 996 2032, 994 2033, 991 2034 C 988 2036, 986 2037, 971 2037 L 955 2037 946 2032 C 935 2027, 927 2018, 924 2009 C 923 2006, 922 1832, 922 1046 C 922 317, 921 85, 920 82 C 917 71, 916 68, 914 67 C 914 66, 913 65, 913 65 C 913 59, 892 38, 881 32 C 863 22, 835 15, 821 18 M 77 325 C 67 326, 55 330, 48 336 C 41 340, 25 357, 25 360 C 25 360, 24 362, 23 364 C 18 374, 18 330, 18 1101 C 18 1806, 18 1815, 20 1816 C 22 1817, 51 1817, 53 1816 C 54 1816, 54 1743, 54 1455 C 54 1095, 54 1094, 56 1092 L 58 1089 82 1089 C 107 1088, 111 1088, 119 1083 C 120 1082, 121 1082, 123 1081 C 135 1076, 149 1060, 154 1046 L 156 1039 156 707 C 156 377, 156 376, 154 370 C 152 363, 151 363, 149 360 C 148 358, 146 356, 145 353 C 141 347, 124 333, 121 333 C 121 333, 118 332, 116 330 C 113 329, 110 328, 109 328 C 108 328, 106 327, 104 327 C 100 325, 85 324, 77 325 M 1382 325 C 1378 325, 1374 326, 1372 327 C 1371 327, 1369 328, 1368 328 C 1359 328, 1329 353, 1329 361 C 1329 361, 1328 363, 1327 365 C 1323 373, 1323 375, 1323 707 C 1323 1040, 1323 1041, 1327 1051 C 1332 1063, 1349 1081, 1356 1081 C 1356 1081, 1357 1082, 1358 1082 C 1359 1083, 1361 1084, 1362 1085 C 1364 1085, 1367 1086, 1368 1087 C 1370 1087, 1377 1088, 1384 1089 C 1405 1091, 1413 1094, 1422 1107 L 1425 1111 1425 1437 L 1425 1763 1422 1766 C 1414 1777, 1407 1780, 1392 1780 C 1373 1780, 1361 1772, 1359 1757 C 1359 1748, 1358 1748, 1341 1748 C 1322 1748, 1322 1748, 1324 1761 C 1324 1767, 1325 1773, 1326 1775 C 1327 1776, 1329 1780, 1330 1782 C 1334 1790, 1350 1806, 1357 1809 C 1358 1810, 1360 1810, 1361 1811 C 1370 1817, 1401 1819, 1410 1815 C 1412 1814, 1414 1813, 1415 1813 C 1423 1813, 1449 1793, 1453 1784 C 1453 1782, 1454 1780, 1455 1780 C 1455 1779, 1456 1778, 1457 1776 C 1457 1774, 1458 1772, 1459 1770 C 1461 1766, 1462 1123, 1460 1111 C 1458 1098, 1453 1088, 1443 1078 C 1435 1070, 1418 1060, 1414 1060 C 1413 1060, 1411 1059, 1409 1059 C 1407 1058, 1400 1057, 1394 1056 C 1386 1056, 1381 1055, 1379 1054 C 1377 1053, 1375 1052, 1375 1052 C 1374 1052, 1372 1051, 1368 1046 C 1362 1040, 1361 1039, 1360 1034 C 1359 1026, 1359 387, 1360 380 C 1363 365, 1389 355, 1406 363 C 1418 368, 1424 375, 1425 386 L 1426 393 1443 393 C 1459 393, 1460 393, 1461 391 C 1462 388, 1460 374, 1458 370 C 1458 369, 1457 367, 1457 367 C 1457 366, 1456 364, 1455 361 C 1441 335, 1414 322, 1382 325 M 2785 325 C 2781 325, 2778 326, 2776 327 C 2775 327, 2773 328, 2772 328 C 2770 328, 2762 332, 2757 336 C 2748 341, 2734 357, 2732 364 C 2732 365, 2731 368, 2730 369 C 2728 372, 2727 1815, 2729 1816 C 2731 1817, 2760 1817, 2762 1816 C 2764 1815, 2764 1810, 2764 1454 C 2764 1166, 2764 1092, 2765 1091 C 2766 1089, 2770 1089, 2791 1089 C 2816 1088, 2820 1088, 2828 1083 C 2829 1082, 2830 1082, 2832 1081 C 2842 1076, 2859 1060, 2861 1051 C 2861 1050, 2862 1047, 2863 1046 C 2864 1044, 2865 1013, 2865 709 L 2865 374 2862 368 C 2856 353, 2840 336, 2829 333 C 2828 332, 2826 331, 2825 330 C 2824 330, 2822 329, 2820 328 C 2817 328, 2814 327, 2813 326 C 2809 325, 2793 324, 2785 325 M 2079 328 C 2075 329, 2070 330, 2068 331 C 2065 331, 2062 333, 2061 333 C 2051 337, 2032 354, 2032 360 C 2032 360, 2031 361, 2031 362 C 2030 363, 2029 365, 2028 367 C 2028 369, 2027 372, 2026 374 C 2024 377, 2023 1813, 2025 1816 C 2027 1818, 2058 1818, 2060 1816 C 2061 1815, 2061 1720, 2061 1454 C 2061 1237, 2061 1093, 2062 1093 C 2064 1090, 2102 1092, 2107 1095 C 2115 1099, 2124 1109, 2125 1115 C 2126 1119, 2126 1224, 2126 1468 C 2126 1810, 2126 1815, 2128 1816 C 2130 1817, 2159 1817, 2161 1816 C 2162 1815, 2163 1121, 2161 1110 C 2160 1106, 2159 1101, 2159 1100 C 2158 1099, 2157 1096, 2156 1095 C 2153 1089, 2151 1086, 2147 1081 C 2144 1078, 2142 1075, 2142 1075 C 2142 1075, 2144 1072, 2147 1069 C 2152 1064, 2156 1059, 2156 1057 C 2156 1057, 2157 1055, 2158 1053 C 2162 1045, 2162 1043, 2162 710 C 2162 376, 2162 374, 2158 366 C 2157 364, 2156 362, 2156 362 C 2156 361, 2151 354, 2149 351 C 2142 344, 2128 334, 2121 332 C 2120 332, 2118 331, 2117 330 C 2112 328, 2093 326, 2079 328 M 422 335 C 421 336, 417 336, 401 336 C 389 336, 382 336, 381 337 C 381 338, 381 356, 381 367 C 381 369, 383 369, 400 369 L 419 369 420 372 C 421 373, 421 623, 421 1077 C 421 1530, 421 1780, 420 1781 L 419 1784 401 1784 C 389 1784, 382 1784, 381 1785 C 381 1786, 381 1815, 381 1816 C 382 1818, 494 1817, 496 1816 C 497 1814, 498 1787, 496 1785 C 496 1784, 490 1784, 476 1784 L 458 1784 457 1078 C 457 563, 457 371, 458 370 C 459 369, 464 369, 478 369 L 497 369 497 354 C 497 344, 497 338, 496 337 C 495 336, 491 336, 476 336 C 461 336, 457 336, 456 335 C 455 333, 452 333, 439 333 C 426 333, 423 333, 422 335 M 1726 334 C 1725 336, 1721 336, 1707 336 C 1682 336, 1685 334, 1685 353 L 1686 369 1704 369 C 1720 369, 1723 369, 1724 371 C 1725 372, 1725 518, 1725 1094 C 1725 1751, 1725 1816, 1727 1816 C 1729 1817, 1756 1817, 1758 1816 C 1760 1816, 1760 1751, 1760 1095 C 1760 633, 1760 373, 1761 372 L 1762 369 1781 369 L 1800 369 1800 353 C 1800 341, 1800 337, 1799 337 C 1798 336, 1789 336, 1779 336 C 1764 336, 1760 336, 1759 334 C 1756 332, 1729 332, 1726 334 M 2428 334 C 2427 336, 2423 336, 2409 336 C 2385 336, 2387 335, 2387 353 C 2387 371, 2385 369, 2406 369 C 2419 369, 2423 369, 2425 371 L 2427 372 2427 1076 C 2427 1715, 2427 1781, 2425 1782 C 2424 1784, 2421 1784, 2407 1784 C 2395 1784, 2389 1784, 2388 1785 C 2387 1786, 2387 1791, 2387 1801 C 2387 1810, 2387 1815, 2388 1816 C 2390 1817, 2499 1818, 2502 1816 C 2504 1815, 2504 1814, 2504 1801 C 2504 1783, 2506 1784, 2483 1784 L 2465 1784 2464 1781 C 2462 1776, 2463 375, 2464 372 L 2466 370 2483 369 C 2495 369, 2502 369, 2503 368 C 2504 367, 2504 363, 2504 352 L 2504 338 2501 337 C 2500 336, 2491 336, 2482 336 C 2469 336, 2464 336, 2462 335 C 2458 332, 2431 332, 2428 334 M 3093 334 C 3092 334, 3090 335, 3090 337 C 3089 338, 3089 617, 3089 1077 C 3089 1806, 3089 1815, 3091 1816 C 3094 1818, 3214 1817, 3216 1816 C 3217 1814, 3218 1787, 3216 1785 C 3216 1784, 3205 1784, 3171 1784 L 3128 1784 3126 1781 C 3125 1779, 3125 1710, 3125 1436 L 3125 1094 3127 1091 L 3130 1089 3173 1089 C 3207 1089, 3215 1089, 3216 1088 C 3218 1085, 3217 1058, 3216 1057 C 3215 1056, 3202 1056, 3171 1056 C 3147 1056, 3127 1056, 3126 1055 C 3125 1055, 3125 939, 3125 712 C 3125 375, 3125 370, 3127 369 C 3128 368, 3144 368, 3172 368 C 3213 368, 3215 368, 3216 366 C 3217 364, 3217 339, 3216 336 L 3215 333 3155 333 C 3122 333, 3094 333, 3093 334 M 79 359 C 67 362, 58 370, 56 381 C 54 388, 53 1054, 55 1056 C 58 1057, 96 1056, 100 1054 C 102 1053, 104 1052, 104 1052 C 106 1052, 115 1044, 117 1039 L 120 1035 120 707 C 120 416, 120 378, 119 377 C 118 376, 117 375, 117 375 C 117 369, 95 356, 87 357 C 87 357, 83 358, 79 359 M 2795 358 C 2782 360, 2774 364, 2767 374 L 2765 378 2764 716 C 2764 930, 2764 1055, 2765 1055 C 2766 1057, 2805 1056, 2808 1055 C 2809 1054, 2811 1053, 2812 1053 C 2815 1052, 2822 1046, 2826 1041 L 2829 1037 2829 707 L 2829 378 2826 374 C 2819 363, 2804 356, 2795 358 M 2086 361 C 2076 363, 2068 369, 2063 376 L 2061 380 2061 719 C 2061 905, 2061 1058, 2062 1058 C 2062 1059, 2069 1059, 2078 1059 C 2104 1059, 2110 1057, 2122 1044 C 2123 1043, 2124 1040, 2125 1038 C 2126 1032, 2126 387, 2125 380 C 2124 375, 2116 365, 2113 365 C 2112 365, 2110 364, 2108 363 C 2104 361, 2092 360, 2086 361 M 3517 1612 C 3506 1614, 3498 1623, 3495 1636 C 3492 1650, 3492 1782, 3495 1794 C 3498 1804, 3501 1810, 3505 1813 C 3524 1830, 3552 1815, 3552 1788 C 3553 1779, 3551 1776, 3544 1776 C 3538 1776, 3535 1779, 3533 1790 C 3531 1800, 3521 1804, 3516 1796 L 3513 1792 3513 1716 C 3513 1640, 3513 1640, 3515 1636 C 3521 1627, 3532 1629, 3533 1641 C 3535 1652, 3541 1657, 3548 1653 C 3552 1651, 3553 1648, 3553 1640 C 3552 1626, 3543 1615, 3532 1612 C 3524 1610, 3524 1610, 3517 1612 M 3608 1612 C 3598 1614, 3591 1622, 3587 1635 C 3584 1645, 3584 1786, 3587 1795 C 3594 1821, 3618 1829, 3636 1811 C 3638 1809, 3640 1806, 3640 1806 C 3640 1805, 3641 1803, 3642 1800 L 3645 1797 3645 1715 L 3645 1634 3642 1630 C 3641 1627, 3640 1625, 3640 1625 C 3640 1621, 3629 1613, 3622 1611 C 3614 1610, 3615 1610, 3608 1612 M 3396 1628 C 3382 1630, 3375 1637, 3372 1651 C 3369 1662, 3370 1679, 3375 1686 C 3376 1689, 3376 1691, 3375 1693 C 3373 1695, 3372 1699, 3370 1711 C 3367 1730, 3370 1795, 3374 1800 C 3375 1801, 3376 1802, 3376 1803 C 3379 1812, 3405 1820, 3415 1815 C 3422 1811, 3425 1811, 3432 1814 C 3436 1815, 3439 1816, 3443 1816 L 3449 1816 3449 1805 C 3449 1794, 3448 1792, 3444 1792 C 3438 1792, 3438 1790, 3437 1745 C 3437 1701, 3437 1701, 3443 1701 C 3448 1701, 3449 1700, 3449 1690 C 3449 1679, 3448 1677, 3444 1677 C 3437 1677, 3437 1676, 3437 1664 C 3437 1651, 3437 1652, 3427 1652 C 3416 1652, 3416 1651, 3416 1664 C 3416 1677, 3416 1677, 3405 1677 C 3397 1677, 3394 1675, 3392 1667 C 3391 1657, 3394 1652, 3403 1650 C 3405 1650, 3407 1649, 3408 1649 C 3409 1648, 3409 1631, 3408 1628 C 3407 1626, 3407 1626, 3396 1628 M 3612 1631 C 3611 1632, 3608 1634, 3607 1636 L 3605 1639 3605 1715 L 3605 1792 3608 1796 C 3611 1801, 3617 1802, 3622 1797 L 3625 1794 3625 1718 C 3625 1633, 3625 1635, 3621 1632 C 3617 1630, 3615 1630, 3612 1631 M 3396 1704 L 3393 1707 3393 1746 L 3393 1786 3395 1789 C 3401 1795, 3411 1793, 3414 1785 C 3416 1780, 3417 1706, 3415 1703 C 3413 1699, 3401 1700, 3396 1704 M 3683 1801 C 3677 1804, 3675 1812, 3680 1817 C 3690 1826, 3702 1813, 3693 1803 C 3691 1801, 3686 1800, 3683 1801 M 3685 1808 C 3683 1809, 3684 1812, 3687 1813 C 3689 1813, 3691 1811, 3689 1808 C 3688 1807, 3687 1807, 3685 1808"/></svg><a class="insta" href="https://www.instagram.com/pinstripeandco/" aria-label="Pinstripe and Co. on Instagram"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></div>
+      <h1>Bespoke suiting for women and men.<br>Choose a cloth to see what it became.</h1>
+    </header>
+    <a class="cloth sage" href="../assets/photos/sage.webp" data-id="sage" data-cloth="sage" data-name="Bandhgala in sage" data-line="A high collar and a hidden placket, worn with white trousers." data-alt="Man standing in a sage bandhgala with a watch chain at the chest and white trousers" data-region="43.5 31 5.6 5.2" data-ink="navy" data-wall="#c4b8a5, #b9ab97" aria-label="Open the sage cloth"><img src="cloth/sage.webp" srcset="cloth/sage-700.webp 700w, cloth/sage.webp 1250w" sizes="(max-width: 900px) 100vw, 42vw" width="1250" height="1716" alt="Close view of sage cloth falling in soft folds"></a>
+    <a class="cloth check" href="../assets/photos/check-close.webp" data-id="check" data-cloth="plum check" data-name="Double-breasted suit in plum check" data-line="The check runs across the front, then turns at the lapel." data-alt="Man in a plum checked double-breasted suit, hands behind his back" data-region="56.5 71.5 22 18.5" data-ink="light" data-wall="#636340, #565535" aria-label="Open the plum check cloth"><img src="cloth/check.webp" srcset="cloth/check-700.webp 700w, cloth/check.webp 1250w" sizes="(max-width: 900px) 67vw, 34vw" width="1250" height="1575" alt="Close view of dark plum cloth with a cream check"></a>
+    <a class="cloth ochre" href="../assets/photos/ochre-close.webp" data-id="ochre" data-cloth="ochre" data-name="High-collar jacket in ochre" data-line="No lapel and no pattern. The colour does the work." data-alt="Woman in an ochre high-collar jacket, one hand at her chin" data-region="30 69.5 16.7 14.5" data-ink="navy" data-wall="#d4c6b4, #ccbdaa" aria-label="Open the ochre cloth"><img src="cloth/ochre.webp" srcset="cloth/ochre-700.webp 700w, cloth/ochre.webp 1250w" sizes="(max-width: 900px) 67vw, 25vw" width="1250" height="1627" alt="Close view of plain ochre cloth"></a>
+    <a class="cloth pinstripe" href="../assets/photos/pinstripe-close.webp" data-id="pinstripe" data-cloth="pinstripe" data-name="Double-breasted suit in pinstripe" data-line="Charcoal with a fine blue stripe and a wide peak lapel." data-alt="Man with folded arms in a charcoal pinstripe double-breasted suit" data-region="29 69 14 12" data-ink="light" data-wall="#60603c, #4f4e2e" aria-label="Open the pinstripe cloth"><img src="cloth/pinstripe.webp" srcset="cloth/pinstripe-700.webp 700w, cloth/pinstripe.webp 1170w" sizes="(max-width: 900px) 67vw, 30vw" width="1170" height="1502" alt="Close view of charcoal cloth with a fine blue stripe"></a>
+    <a class="cloth plum" href="../assets/photos/plum-back.webp" data-id="plum" data-cloth="plum" data-name="Half-belt jacket in plum" data-line="Plain from the front, with a buttoned half belt behind." data-alt="Woman seen from behind in a plum jacket with a buttoned half belt" data-region="30.8 86.3 12.2 10.7" data-ink="light" data-wall="#676142, #555135" aria-label="Open the plum cloth"><img src="cloth/plum.webp" srcset="cloth/plum-700.webp 700w, cloth/plum.webp 1018w" sizes="(max-width: 900px) 67vw, 34vw" width="1018" height="1339" alt="Close view of plum cloth caught in a fold"></a>
+    <a class="cloth navy" href="../assets/photos/nehru-side.webp" data-id="navy" data-cloth="navy check" data-name="Bandi in navy check" data-line="A sleeveless jacket with a deep flap pocket, over a black shirt." data-alt="Man in profile in a navy checked bandi over a black shirt" data-region="46 52.5 20 14" data-ink="navy" data-wall="#d3c7b3, #d1c5b0" aria-label="Open the navy check cloth"><img src="cloth/navy.webp" srcset="cloth/navy-700.webp 700w, cloth/navy.webp 1250w" sizes="(max-width: 900px) 100vw, 37vw" width="1250" height="1311" loading="lazy" alt="Close view of navy cloth with a brown and grey check"></a>
+    <a class="cloth wine" href="../assets/photos/plumstripe-close.webp" data-id="wine" data-cloth="wine pinstripe" data-name="Pinstripe jacket in wine" data-line="A short jacket with a stand collar, over plain wine trousers." data-alt="Woman in a short wine pinstripe jacket and wine trousers" data-region="48.6 33.5 7.6 12" data-ink="light" data-wall="#4c281e, #44241c" aria-label="Open the wine pinstripe cloth"><img src="cloth/wine.webp" srcset="cloth/wine-700.webp 634w" sizes="(max-width: 900px) 36vw, 18vw" width="634" height="1501" loading="lazy" alt="Close view of wine cloth with a fine white stripe"></a>
+    <a class="cloth ivory" href="../assets/photos/ivory-close.webp" data-id="ivory" data-cloth="ivory" data-name="Double-breasted tuxedo in ivory" data-line="Satin lapels and covered buttons, with wide trousers." data-alt="Woman in an ivory double-breasted tuxedo with satin lapels" data-region="31.4 79.5 9.6 14" data-ink="light" data-wall="#4b291e, #40251c" aria-label="Open the ivory cloth"><img src="cloth/ivory.webp" srcset="cloth/ivory-700.webp 700w, cloth/ivory.webp 802w" sizes="(max-width: 900px) 67vw, 25vw" width="802" height="1750" loading="lazy" alt="Close view of ivory cloth with a pressed crease"></a>
+    <a class="cloth rust" href="photos/rust.webp" data-id="rust" data-cloth="rust" data-name="Suit in rust" data-line="A clean line from shoulder to hem, with flap pockets." data-alt="Woman in a rust suit, one hand raised to her neck" data-region="28.2 84.5 10.3 11" data-ink="light" data-wall="#5e5f37, #52532f" aria-label="Open the rust cloth"><img src="cloth/rust.webp" srcset="cloth/rust-700.webp 700w, cloth/rust.webp 1074w" sizes="(max-width: 900px) 54vw, 25vw" width="1074" height="1720" loading="lazy" alt="Close view of plain rust cloth"></a>
+    <a class="cloth teal" href="../assets/photos/tux-close.webp" data-id="teal" data-cloth="teal" data-name="Shawl-collar tuxedo in teal" data-line="A satin shawl collar over a black shirt." data-alt="Man looking down in a teal tuxedo with a satin shawl collar" data-region="53 79 20 14" data-ink="light" data-wall="#5c362c, #553229" aria-label="Open the teal cloth"><img src="cloth/teal.webp" srcset="cloth/teal-700.webp 700w, cloth/teal.webp 1250w" sizes="(max-width: 900px) 80vw, 37vw" width="1250" height="1311" loading="lazy" alt="Close view of dark teal cloth"></a>
+    <a class="cloth moss" href="../assets/photos/lime-close.webp" data-id="moss" data-cloth="moss" data-name="Overshirt and trousers in moss" data-line="One cloth from collar to hem, buttoned all the way up." data-alt="Man in round glasses, wearing a moss green overshirt and matching trousers" data-region="32.4 60.5 14.6 13" data-ink="light" data-wall="#48271e, #3e231c" aria-label="Open the moss cloth"><img src="cloth/moss.webp" srcset="cloth/moss-700.webp 700w, cloth/moss.webp 1219w" sizes="(max-width: 900px) 100vw, 42vw" width="1219" height="1627" loading="lazy" alt="Close view of plain moss green cloth"></a>
+    <div class="first">
+      <h2>The cloth comes first</h2>
+      <p>We work in fine cloth from the best brands across the globe. We choose it with you, by weight, weave and colour, and nothing is cut until someone has asked for it.</p>
+    </div>
+  </section>
+
+  <section class="founder">
+    <div>
+      <h2>Menswear is my passion, and the addition of womenswear suiting, a dream.</h2>
+      <p>For years I have made suits for men, and for years I have wished there was someone I could go to too, because I love wearing suits. Women who want one made for them have nowhere to go.</p>
+      <p>So we make for women and men, and every suit is built entirely around the person wearing it.</p>
+    </div>
+    <img src="../assets/photos/founder.webp" srcset="../assets/photos/founder-700.webp 700w, ../assets/photos/founder.webp 1402w" sizes="(max-width: 900px) 84vw, 42vw" width="1402" height="2100" loading="lazy" alt="Our founder, arms folded, in a wine pinstripe jacket">
+  </section>
+
+  <section class="enquire" id="enquire">
+    <div>
+      <h2 tabindex="-1">Tell us what you would like made</h2>
+      <p class="none">If a cloth caught your eye, <a href="#book">open it in the book</a> and ask about it.</p>
+      <p class="some" hidden></p>
+      <figure hidden></figure>
+    </div>
+    <form>
+      <input type="hidden" name="cloth">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email or phone<input name="contact" required></label>
+      <label>What you have in mind<textarea name="message"></textarea></label>
+      <button>Send</button>
+      <output role="status"></output>
+    </form>
+  </section>
+</main>
+<footer>
+  <svg class="logo" role="img" aria-label="Pinstripe and Co." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3712 2096" fill="currentColor"><path fill-rule="evenodd" d="M 821 18 C 793 22, 780 27, 766 39 C 756 47, 746 59, 744 65 C 744 66, 743 68, 742 69 C 742 70, 741 72, 740 75 C 740 77, 739 80, 738 82 C 736 86, 735 1813, 737 1816 C 738 1817, 742 1817, 759 1817 C 775 1817, 779 1817, 780 1816 C 781 1815, 781 1427, 781 953 C 781 94, 781 92, 783 88 C 784 86, 785 84, 785 83 C 785 82, 796 71, 800 68 C 819 55, 844 56, 862 70 C 867 75, 873 82, 873 83 C 873 84, 874 85, 875 86 C 876 88, 877 136, 877 1047 C 877 1575, 878 2007, 878 2008 C 879 2008, 879 2012, 880 2016 C 881 2019, 882 2023, 882 2025 C 883 2026, 884 2028, 884 2029 C 885 2031, 886 2033, 887 2035 C 888 2036, 889 2038, 889 2038 C 889 2039, 890 2040, 891 2041 C 891 2042, 894 2045, 897 2049 C 903 2056, 914 2066, 920 2069 C 936 2077, 944 2080, 958 2081 C 972 2082, 991 2081, 996 2079 C 998 2078, 1000 2077, 1001 2077 C 1002 2077, 1012 2073, 1015 2071 C 1016 2070, 1017 2070, 1019 2069 C 1030 2064, 1054 2040, 1057 2030 C 1057 2029, 1058 2027, 1058 2026 C 1059 2026, 1060 2022, 1061 2018 L 1063 2011 1064 1170 C 1064 380, 1064 329, 1062 328 C 1060 327, 1023 326, 1021 328 C 1020 329, 1020 517, 1020 1166 L 1020 2002 1018 2009 C 1016 2015, 1015 2016, 1009 2023 C 1006 2026, 998 2032, 996 2032 C 996 2032, 994 2033, 991 2034 C 988 2036, 986 2037, 971 2037 L 955 2037 946 2032 C 935 2027, 927 2018, 924 2009 C 923 2006, 922 1832, 922 1046 C 922 317, 921 85, 920 82 C 917 71, 916 68, 914 67 C 914 66, 913 65, 913 65 C 913 59, 892 38, 881 32 C 863 22, 835 15, 821 18 M 77 325 C 67 326, 55 330, 48 336 C 41 340, 25 357, 25 360 C 25 360, 24 362, 23 364 C 18 374, 18 330, 18 1101 C 18 1806, 18 1815, 20 1816 C 22 1817, 51 1817, 53 1816 C 54 1816, 54 1743, 54 1455 C 54 1095, 54 1094, 56 1092 L 58 1089 82 1089 C 107 1088, 111 1088, 119 1083 C 120 1082, 121 1082, 123 1081 C 135 1076, 149 1060, 154 1046 L 156 1039 156 707 C 156 377, 156 376, 154 370 C 152 363, 151 363, 149 360 C 148 358, 146 356, 145 353 C 141 347, 124 333, 121 333 C 121 333, 118 332, 116 330 C 113 329, 110 328, 109 328 C 108 328, 106 327, 104 327 C 100 325, 85 324, 77 325 M 1382 325 C 1378 325, 1374 326, 1372 327 C 1371 327, 1369 328, 1368 328 C 1359 328, 1329 353, 1329 361 C 1329 361, 1328 363, 1327 365 C 1323 373, 1323 375, 1323 707 C 1323 1040, 1323 1041, 1327 1051 C 1332 1063, 1349 1081, 1356 1081 C 1356 1081, 1357 1082, 1358 1082 C 1359 1083, 1361 1084, 1362 1085 C 1364 1085, 1367 1086, 1368 1087 C 1370 1087, 1377 1088, 1384 1089 C 1405 1091, 1413 1094, 1422 1107 L 1425 1111 1425 1437 L 1425 1763 1422 1766 C 1414 1777, 1407 1780, 1392 1780 C 1373 1780, 1361 1772, 1359 1757 C 1359 1748, 1358 1748, 1341 1748 C 1322 1748, 1322 1748, 1324 1761 C 1324 1767, 1325 1773, 1326 1775 C 1327 1776, 1329 1780, 1330 1782 C 1334 1790, 1350 1806, 1357 1809 C 1358 1810, 1360 1810, 1361 1811 C 1370 1817, 1401 1819, 1410 1815 C 1412 1814, 1414 1813, 1415 1813 C 1423 1813, 1449 1793, 1453 1784 C 1453 1782, 1454 1780, 1455 1780 C 1455 1779, 1456 1778, 1457 1776 C 1457 1774, 1458 1772, 1459 1770 C 1461 1766, 1462 1123, 1460 1111 C 1458 1098, 1453 1088, 1443 1078 C 1435 1070, 1418 1060, 1414 1060 C 1413 1060, 1411 1059, 1409 1059 C 1407 1058, 1400 1057, 1394 1056 C 1386 1056, 1381 1055, 1379 1054 C 1377 1053, 1375 1052, 1375 1052 C 1374 1052, 1372 1051, 1368 1046 C 1362 1040, 1361 1039, 1360 1034 C 1359 1026, 1359 387, 1360 380 C 1363 365, 1389 355, 1406 363 C 1418 368, 1424 375, 1425 386 L 1426 393 1443 393 C 1459 393, 1460 393, 1461 391 C 1462 388, 1460 374, 1458 370 C 1458 369, 1457 367, 1457 367 C 1457 366, 1456 364, 1455 361 C 1441 335, 1414 322, 1382 325 M 2785 325 C 2781 325, 2778 326, 2776 327 C 2775 327, 2773 328, 2772 328 C 2770 328, 2762 332, 2757 336 C 2748 341, 2734 357, 2732 364 C 2732 365, 2731 368, 2730 369 C 2728 372, 2727 1815, 2729 1816 C 2731 1817, 2760 1817, 2762 1816 C 2764 1815, 2764 1810, 2764 1454 C 2764 1166, 2764 1092, 2765 1091 C 2766 1089, 2770 1089, 2791 1089 C 2816 1088, 2820 1088, 2828 1083 C 2829 1082, 2830 1082, 2832 1081 C 2842 1076, 2859 1060, 2861 1051 C 2861 1050, 2862 1047, 2863 1046 C 2864 1044, 2865 1013, 2865 709 L 2865 374 2862 368 C 2856 353, 2840 336, 2829 333 C 2828 332, 2826 331, 2825 330 C 2824 330, 2822 329, 2820 328 C 2817 328, 2814 327, 2813 326 C 2809 325, 2793 324, 2785 325 M 2079 328 C 2075 329, 2070 330, 2068 331 C 2065 331, 2062 333, 2061 333 C 2051 337, 2032 354, 2032 360 C 2032 360, 2031 361, 2031 362 C 2030 363, 2029 365, 2028 367 C 2028 369, 2027 372, 2026 374 C 2024 377, 2023 1813, 2025 1816 C 2027 1818, 2058 1818, 2060 1816 C 2061 1815, 2061 1720, 2061 1454 C 2061 1237, 2061 1093, 2062 1093 C 2064 1090, 2102 1092, 2107 1095 C 2115 1099, 2124 1109, 2125 1115 C 2126 1119, 2126 1224, 2126 1468 C 2126 1810, 2126 1815, 2128 1816 C 2130 1817, 2159 1817, 2161 1816 C 2162 1815, 2163 1121, 2161 1110 C 2160 1106, 2159 1101, 2159 1100 C 2158 1099, 2157 1096, 2156 1095 C 2153 1089, 2151 1086, 2147 1081 C 2144 1078, 2142 1075, 2142 1075 C 2142 1075, 2144 1072, 2147 1069 C 2152 1064, 2156 1059, 2156 1057 C 2156 1057, 2157 1055, 2158 1053 C 2162 1045, 2162 1043, 2162 710 C 2162 376, 2162 374, 2158 366 C 2157 364, 2156 362, 2156 362 C 2156 361, 2151 354, 2149 351 C 2142 344, 2128 334, 2121 332 C 2120 332, 2118 331, 2117 330 C 2112 328, 2093 326, 2079 328 M 422 335 C 421 336, 417 336, 401 336 C 389 336, 382 336, 381 337 C 381 338, 381 356, 381 367 C 381 369, 383 369, 400 369 L 419 369 420 372 C 421 373, 421 623, 421 1077 C 421 1530, 421 1780, 420 1781 L 419 1784 401 1784 C 389 1784, 382 1784, 381 1785 C 381 1786, 381 1815, 381 1816 C 382 1818, 494 1817, 496 1816 C 497 1814, 498 1787, 496 1785 C 496 1784, 490 1784, 476 1784 L 458 1784 457 1078 C 457 563, 457 371, 458 370 C 459 369, 464 369, 478 369 L 497 369 497 354 C 497 344, 497 338, 496 337 C 495 336, 491 336, 476 336 C 461 336, 457 336, 456 335 C 455 333, 452 333, 439 333 C 426 333, 423 333, 422 335 M 1726 334 C 1725 336, 1721 336, 1707 336 C 1682 336, 1685 334, 1685 353 L 1686 369 1704 369 C 1720 369, 1723 369, 1724 371 C 1725 372, 1725 518, 1725 1094 C 1725 1751, 1725 1816, 1727 1816 C 1729 1817, 1756 1817, 1758 1816 C 1760 1816, 1760 1751, 1760 1095 C 1760 633, 1760 373, 1761 372 L 1762 369 1781 369 L 1800 369 1800 353 C 1800 341, 1800 337, 1799 337 C 1798 336, 1789 336, 1779 336 C 1764 336, 1760 336, 1759 334 C 1756 332, 1729 332, 1726 334 M 2428 334 C 2427 336, 2423 336, 2409 336 C 2385 336, 2387 335, 2387 353 C 2387 371, 2385 369, 2406 369 C 2419 369, 2423 369, 2425 371 L 2427 372 2427 1076 C 2427 1715, 2427 1781, 2425 1782 C 2424 1784, 2421 1784, 2407 1784 C 2395 1784, 2389 1784, 2388 1785 C 2387 1786, 2387 1791, 2387 1801 C 2387 1810, 2387 1815, 2388 1816 C 2390 1817, 2499 1818, 2502 1816 C 2504 1815, 2504 1814, 2504 1801 C 2504 1783, 2506 1784, 2483 1784 L 2465 1784 2464 1781 C 2462 1776, 2463 375, 2464 372 L 2466 370 2483 369 C 2495 369, 2502 369, 2503 368 C 2504 367, 2504 363, 2504 352 L 2504 338 2501 337 C 2500 336, 2491 336, 2482 336 C 2469 336, 2464 336, 2462 335 C 2458 332, 2431 332, 2428 334 M 3093 334 C 3092 334, 3090 335, 3090 337 C 3089 338, 3089 617, 3089 1077 C 3089 1806, 3089 1815, 3091 1816 C 3094 1818, 3214 1817, 3216 1816 C 3217 1814, 3218 1787, 3216 1785 C 3216 1784, 3205 1784, 3171 1784 L 3128 1784 3126 1781 C 3125 1779, 3125 1710, 3125 1436 L 3125 1094 3127 1091 L 3130 1089 3173 1089 C 3207 1089, 3215 1089, 3216 1088 C 3218 1085, 3217 1058, 3216 1057 C 3215 1056, 3202 1056, 3171 1056 C 3147 1056, 3127 1056, 3126 1055 C 3125 1055, 3125 939, 3125 712 C 3125 375, 3125 370, 3127 369 C 3128 368, 3144 368, 3172 368 C 3213 368, 3215 368, 3216 366 C 3217 364, 3217 339, 3216 336 L 3215 333 3155 333 C 3122 333, 3094 333, 3093 334 M 79 359 C 67 362, 58 370, 56 381 C 54 388, 53 1054, 55 1056 C 58 1057, 96 1056, 100 1054 C 102 1053, 104 1052, 104 1052 C 106 1052, 115 1044, 117 1039 L 120 1035 120 707 C 120 416, 120 378, 119 377 C 118 376, 117 375, 117 375 C 117 369, 95 356, 87 357 C 87 357, 83 358, 79 359 M 2795 358 C 2782 360, 2774 364, 2767 374 L 2765 378 2764 716 C 2764 930, 2764 1055, 2765 1055 C 2766 1057, 2805 1056, 2808 1055 C 2809 1054, 2811 1053, 2812 1053 C 2815 1052, 2822 1046, 2826 1041 L 2829 1037 2829 707 L 2829 378 2826 374 C 2819 363, 2804 356, 2795 358 M 2086 361 C 2076 363, 2068 369, 2063 376 L 2061 380 2061 719 C 2061 905, 2061 1058, 2062 1058 C 2062 1059, 2069 1059, 2078 1059 C 2104 1059, 2110 1057, 2122 1044 C 2123 1043, 2124 1040, 2125 1038 C 2126 1032, 2126 387, 2125 380 C 2124 375, 2116 365, 2113 365 C 2112 365, 2110 364, 2108 363 C 2104 361, 2092 360, 2086 361 M 3517 1612 C 3506 1614, 3498 1623, 3495 1636 C 3492 1650, 3492 1782, 3495 1794 C 3498 1804, 3501 1810, 3505 1813 C 3524 1830, 3552 1815, 3552 1788 C 3553 1779, 3551 1776, 3544 1776 C 3538 1776, 3535 1779, 3533 1790 C 3531 1800, 3521 1804, 3516 1796 L 3513 1792 3513 1716 C 3513 1640, 3513 1640, 3515 1636 C 3521 1627, 3532 1629, 3533 1641 C 3535 1652, 3541 1657, 3548 1653 C 3552 1651, 3553 1648, 3553 1640 C 3552 1626, 3543 1615, 3532 1612 C 3524 1610, 3524 1610, 3517 1612 M 3608 1612 C 3598 1614, 3591 1622, 3587 1635 C 3584 1645, 3584 1786, 3587 1795 C 3594 1821, 3618 1829, 3636 1811 C 3638 1809, 3640 1806, 3640 1806 C 3640 1805, 3641 1803, 3642 1800 L 3645 1797 3645 1715 L 3645 1634 3642 1630 C 3641 1627, 3640 1625, 3640 1625 C 3640 1621, 3629 1613, 3622 1611 C 3614 1610, 3615 1610, 3608 1612 M 3396 1628 C 3382 1630, 3375 1637, 3372 1651 C 3369 1662, 3370 1679, 3375 1686 C 3376 1689, 3376 1691, 3375 1693 C 3373 1695, 3372 1699, 3370 1711 C 3367 1730, 3370 1795, 3374 1800 C 3375 1801, 3376 1802, 3376 1803 C 3379 1812, 3405 1820, 3415 1815 C 3422 1811, 3425 1811, 3432 1814 C 3436 1815, 3439 1816, 3443 1816 L 3449 1816 3449 1805 C 3449 1794, 3448 1792, 3444 1792 C 3438 1792, 3438 1790, 3437 1745 C 3437 1701, 3437 1701, 3443 1701 C 3448 1701, 3449 1700, 3449 1690 C 3449 1679, 3448 1677, 3444 1677 C 3437 1677, 3437 1676, 3437 1664 C 3437 1651, 3437 1652, 3427 1652 C 3416 1652, 3416 1651, 3416 1664 C 3416 1677, 3416 1677, 3405 1677 C 3397 1677, 3394 1675, 3392 1667 C 3391 1657, 3394 1652, 3403 1650 C 3405 1650, 3407 1649, 3408 1649 C 3409 1648, 3409 1631, 3408 1628 C 3407 1626, 3407 1626, 3396 1628 M 3612 1631 C 3611 1632, 3608 1634, 3607 1636 L 3605 1639 3605 1715 L 3605 1792 3608 1796 C 3611 1801, 3617 1802, 3622 1797 L 3625 1794 3625 1718 C 3625 1633, 3625 1635, 3621 1632 C 3617 1630, 3615 1630, 3612 1631 M 3396 1704 L 3393 1707 3393 1746 L 3393 1786 3395 1789 C 3401 1795, 3411 1793, 3414 1785 C 3416 1780, 3417 1706, 3415 1703 C 3413 1699, 3401 1700, 3396 1704 M 3683 1801 C 3677 1804, 3675 1812, 3680 1817 C 3690 1826, 3702 1813, 3693 1803 C 3691 1801, 3686 1800, 3683 1801 M 3685 1808 C 3683 1809, 3684 1812, 3687 1813 C 3689 1813, 3691 1811, 3689 1808 C 3688 1807, 3687 1807, 3685 1808"/></svg>
+  <a class="follow" href="https://www.instagram.com/pinstripeandco/" aria-label="Pinstripe and Co. on Instagram"><svg aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>@pinstripeandco</a>
+</footer>
+
+<dialog aria-labelledby="look-name">
+  <div class="wall"></div>
+  <figure class="sheet"></figure>
+  <div class="words">
+    <nav aria-label="Cloth book"><a class="back" href="#book">Back to the book</a><a class="next" href="#book">Next cloth</a></nav>
+    <div><h2 id="look-name" tabindex="-1"></h2><p></p><a class="ask" href="#enquire">Ask about this cloth</a></div>
+  </div>
+  <div class="strip"></div>
+</dialog>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s), cloths = [...document.querySelectorAll('.cloth')], book = $('dialog');
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), find = id => cloths.find(c => c.dataset.id === id);
+  let sheet = $('.sheet'), wall = $('.wall'), now = null, moving = [], run = 0;
+  const picture = (box, name = '') => $(`img${name && '.' + name}`, box) || box.appendChild(Object.assign(new Image(), { className: name, alt: '', sizes: '(max-aspect-ratio: 1/1) 90vw, 67vh' }));
+  const after = c => cloths[(cloths.indexOf(c) + 1) % cloths.length], before = c => cloths[(cloths.indexOf(c) + cloths.length - 1) % cloths.length];
+
+  // Put a cloth, its photograph and its words on the page
+  const fill = (c, el, back) => {
+    const d = c.dataset, [x, y, w, h] = d.region.split(' '), photo = picture(el, 'photo'), macro = picture(el, 'macro'), upright = matchMedia('(max-aspect-ratio: 1/1)').matches;
+    photo.alt = d.alt; photo.srcset = `${c.getAttribute('href').replace('.webp', '-700.webp')} 700w, ${c.getAttribute('href')} 1402w`; photo.src = c.getAttribute('href');
+    macro.src = $('img', c).currentSrc || $('img', c).src; macro.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+    const stops = d.wall.split(', '); back.style.background = upright ? stops[0] : `linear-gradient(${d.wall})`;
+    book.style.setProperty('--ink', d.ink === 'navy' ? '#293346' : '#f8f4ef');
+    $('#look-name').textContent = d.name; $('.words p').textContent = d.line;
+    const n = after(c); picture($('.strip')).src = $('img', n).currentSrc || $('img', n).src;
+  };
+
+  // One continuous move between the close view of the cloth and the whole photograph.
+  // The cloth pictures are cut from these photographs, so the two line up exactly.
+  const pull = (c, box, el, out, grown = 1) => {
+    const f = el.getBoundingClientRect(), img = $('img', c), [x, y, w, h] = c.dataset.region.split(' ').map(v => v / 100);
+    const k = grown * Math.max(box.width / img.width0, box.height / img.height0), W = img.width0 * k, H = img.height0 * k;
+    const from = { x: box.x + box.width / 2, y: box.y + box.height / 2 }, to = { x: f.x + (x + w / 2) * f.width, y: f.y + (y + h / 2) * f.height }, s0 = Math.max(W / (w * f.width), H / (h * f.height));
+    const frames = [], N = 40, ease = t => 1 - (1 - t ** 1.5) ** 3, mix = (a, b, u) => a + (b - a) * u;
+    for (let i = 0; i <= N; i++) {
+      const s = s0 ** (1 - ease(i / N)), u = Math.abs(s0 - 1) < .01 ? i / N : (s0 - s) / (s0 - 1);
+      const left = mix(from.x, to.x, u) - s * (x + w / 2) * f.width, top = mix(from.y, to.y, u) - s * (y + h / 2) * f.height;
+      const a = (mix(box.x, f.x, u) - left) / s, b = (mix(box.y, f.y, u) - top) / s, r = f.width - (mix(box.right, f.right, u) - left) / s, g = f.height - (mix(box.bottom, f.bottom, u) - top) / s;
+      frames.push({ transform: `translate(${left - f.x}px, ${top - f.y}px) scale(${s})`, clipPath: `inset(${b}px ${r}px ${g}px ${a}px)` });
+    }
+    const o = { duration: 1150, direction: out ? 'reverse' : 'normal', fill: 'both' };
+    return [el.animate(frames, o), $('.macro', el).animate([{ opacity: 1 }, { opacity: 1, offset: .2 }, { opacity: 0, offset: .65 }, { opacity: 0 }], o)];
+  };
+  const fade = (el, a, b, duration, delay = 0) => el.animate([{ opacity: a }, { opacity: b }], { duration, delay, easing: 'ease', fill: 'both' });
+  const stop = () => { moving.forEach(m => m.cancel()); moving = []; document.querySelectorAll('.old').forEach(o => o.remove()); };
+  const done = () => Promise.all(moving.map(m => m.finished)).then(() => true, () => false);
+
+  const show = async (c, box, grown) => {
+    const me = ++run, first = !book.open; stop();
+    if (!first) { // leave the last look underneath while the next one opens over it
+      const a = wall.cloneNode(), b = sheet.cloneNode(true); a.classList.add('old'); b.classList.add('old'); b.setAttribute('aria-hidden', 'true'); wall.before(a, b); b.style.zIndex = 1;
+    }
+    now = c; fill(c, sheet, wall); if (first) book.showModal(); book.scrollTop = 0;
+    $('#look-name').focus({ preventScroll: true });
+    if (still.matches || !box) return document.querySelectorAll('.old').forEach(o => o.remove());
+    moving = [...pull(c, box, sheet, false, grown), fade(wall, 0, 1, 700, first ? 0 : 250), fade($('.words'), 0, 1, 600, 750), fade($('.strip'), 0, 1, 600, first ? 750 : 850)];
+    moving.forEach(m => m.pause()); // hold the first frame until the photograph is ready
+    await Promise.race([$('.photo', sheet).decode().catch(() => {}), new Promise(r => setTimeout(r, 700))]); if (me !== run) return;
+    moving.forEach(m => m.play());
+    if (await done() && me === run) stop();
+  };
+  const hide = async quick => {
+    if (!book.open) return; const me = ++run, c = now; stop(); now = null;
+    if (!quick) c.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    if (!still.matches && !quick) {
+      moving = [...pull(c, c.getBoundingClientRect(), sheet, true), fade($('.words'), 1, 0, 250), fade($('.strip'), 1, 0, 250), fade(wall, 1, 0, 700, 350)];
+      if (!await done() || me !== run) return;
+    }
+    book.close(); stop(); history.scrollRestoration = 'auto'; if (!quick) c.focus({ preventScroll: true });
+  };
+
+  const lift = img => parseFloat(getComputedStyle(img).scale) || 1; // how far a hovered cloth has grown
+  const open = c => { const box = c.getBoundingClientRect(), grown = lift($('img', c)); history.scrollRestoration = 'manual'; history.pushState({ book: 1 }, '', '#' + c.dataset.id); show(c, box, grown); };
+  const turn = (c, box, grown) => { history.replaceState(history.state, '', '#' + c.dataset.id); show(c, box, grown); };
+  const shut = () => { if (history.state?.book) history.back(); else { history.replaceState(null, '', location.pathname + location.search); hide(); } };
+
+  cloths.forEach(c => { const img = $('img', c); img.width0 = +img.getAttribute('width'); img.height0 = +img.getAttribute('height');
+    c.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(c); });
+    c.addEventListener('pointerenter', () => { new Image().src = c.getAttribute('href'); }, { once: true });
+  });
+  const next = e => { e?.preventDefault(); turn(after(now), $('.strip').getBoundingClientRect(), lift($('.strip img'))); };
+  $('.strip').addEventListener('click', next); $('.next').addEventListener('click', next);
+  $('.back').addEventListener('click', e => { e.preventDefault(); shut(); });
+  book.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  book.addEventListener('keydown', e => { if (!now) return; if (e.key === 'ArrowRight') next(e); if (e.key === 'ArrowLeft') { e.preventDefault(); turn(before(now), new DOMRect(-90, 0, 90, innerHeight)); } });
+  addEventListener('popstate', () => { const c = find(location.hash.slice(1)); if (c && c !== now) show(c, c.getBoundingClientRect()); else if (!c) hide(); });
+  if (find(location.hash.slice(1))) show(find(location.hash.slice(1)));
+
+  // Carry the chosen cloth to the enquiry
+  $('.ask').addEventListener('click', e => {
+    e.preventDefault(); const c = now, some = $('.some'), pic = $('.enquire figure');
+    $('.none').hidden = true; some.hidden = pic.hidden = false; $('[name=cloth]').value = c.dataset.cloth;
+    some.innerHTML = 'You chose the <span></span> cloth. We will begin there, or you can <a href="#book">choose another</a>.'; $('span', some).textContent = c.dataset.cloth;
+    picture(pic).src = $('img', c).src; picture(pic).alt = $('img', c).alt;
+    history.replaceState(null, '', '#enquire'); hide(true); $('#enquire').scrollIntoView({ behavior: 'instant' }); $('.enquire h2').focus({ preventScroll: true });
+  });
+  $('form').addEventListener('submit', e => { e.preventDefault(); $('output').textContent = 'This is a design preview, so nothing was sent.'; });
+})();
+</script>
+</body>
+</html>
