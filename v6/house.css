@@ -1,0 +1,143 @@
+@font-face { font-family: "Ysabeau"; src: url("fonts/ysabeau.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* One measure, used everywhere: --u is a full pause, half of it is a short one. */
+:root { --navy: #293346; --tan: #cf8a55; --u: clamp(5rem, 10vw, 9rem); --pad: clamp(1.5rem, 5vw, 5rem); --head: clamp(11rem, 17vw, 16rem); --ease: cubic-bezier(.16, 1, .3, 1); }
+
+/* The rooms. Each takes the colour of a studio wall. */
+.olive   { --wall: #65664b; --lit: #70715a; --dim: #55563d; --ink: #f5f3ed; }
+.oxblood { --wall: #5a3a30; --lit: #67463d; --dim: #48291f; --ink: #f5f3ed; }
+.cream   { --wall: #dbd0be; --lit: #e4dac9; --dim: #cbbda5; --ink: #293346; }
+.ash     { --wall: #e7e6e8; --ink: #293346; }
+.navy    { --wall: #293346; --ink: #ecebed; }
+.olive, .oxblood, .cream, .ash, .navy { background-color: var(--wall); color: var(--ink); }
+.hung, .wide, .lit { background-image: linear-gradient(96deg, var(--lit), var(--wall) 50%, var(--dim)); } /* the light falls from the left, as it does in the studio */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.1875rem/1.6 "Ysabeau", "Gill Sans", "Optima", sans-serif; text-align: center; -webkit-font-smoothing: antialiased; }
+img, picture, svg { display: block; }
+img { width: 100%; height: auto; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2 { font-weight: 300; font-size: clamp(2.125rem, 3.5vw, 3.375rem); line-height: 1.2; text-wrap: balance; }
+h3 { font-weight: 400; font-size: 1.5rem; line-height: 1.3; }
+p { max-width: 34rem; margin-inline: auto; text-wrap: balance; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+.skip { position: absolute; left: 50%; top: .5rem; z-index: 30; padding: .5rem 1rem; background: var(--navy); color: #fff; transform: translate(-50%, -200%); }
+.skip:focus { transform: translate(-50%, 0); }
+.line { display: inline-block; padding: .55rem 0 .3rem; border-bottom: 1px solid currentColor; transition: border-color .4s; }
+.line:hover { border-color: transparent; }
+
+/* Header */
+.head { position: absolute; inset: 0 0 auto; z-index: 20; padding: clamp(1.25rem, 2.6vw, 2.5rem) var(--pad) 0; color: var(--ink); }
+.logo { width: auto; height: clamp(3.25rem, 5.6vw, 5rem); margin-inline: auto; transform: translateX(6.5%); } /* centres PINSTRIPE and lets "& Co." hang */
+.head > a:not(.insta) { display: block; width: max-content; margin-inline: auto; }
+.insta { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; }
+.insta svg { width: 1.5rem; height: 1.5rem; }
+.head .insta { position: absolute; top: clamp(1.4rem, 3.2vw, 3.1rem); right: calc(var(--pad) - .625rem); }
+.doors-nav { display: flex; justify-content: center; gap: clamp(1.75rem, 3.6vw, 3.25rem); }
+.doors-nav a { display: block; padding: .45rem 0 .25rem; border-bottom: 1px solid transparent; transition: border-color .4s; }
+.doors-nav a:hover, .doors-nav a[aria-current] { border-color: currentColor; }
+.head nav { margin-top: clamp(.9rem, 1.5vw, 1.5rem); }
+.head .last { position: absolute; top: clamp(1.4rem, 3.2vw, 3.1rem); left: var(--pad); }
+.menu { display: none; }
+
+/* An opening: the words sit on the wall, the photograph comes up out of it. */
+.opening { position: relative; padding-top: var(--head) !important; }
+.opening h1, .opening > p { position: relative; z-index: 1; padding-inline: var(--pad); }
+.opening > p { margin-top: calc(var(--u) / 4); }
+.opening > form { margin-top: calc(var(--u) / 2); }
+.rise { -webkit-mask-image: linear-gradient(transparent, #000 var(--fade, 24%)); mask-image: linear-gradient(transparent, #000 var(--fade, 24%)); }
+.opening .rise { margin-top: calc(var(--lift, 0) * -1); }
+.opening .rise img { aspect-ratio: 3 / 2; max-height: max(100vh, 34rem); max-height: max(100dvh, 34rem); object-fit: cover; object-position: var(--at, 50% 0); }
+/* The founder, standing in the room */
+.standing { width: min(100%, 62vh); margin: calc(var(--u) / -4) auto 0; -webkit-mask: linear-gradient(transparent, #000 20%), linear-gradient(90deg, transparent, rgb(0 0 0 / .12) 6%, rgb(0 0 0 / .55) 14%, #000 24%, #000 77%, rgb(0 0 0 / .55) 87%, rgb(0 0 0 / .12) 95%, transparent); mask: linear-gradient(transparent, #000 20%), linear-gradient(90deg, transparent, rgb(0 0 0 / .12) 6%, rgb(0 0 0 / .55) 14%, #000 24%, #000 77%, rgb(0 0 0 / .55) 87%, rgb(0 0 0 / .12) 95%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.full { height: 100vh; height: 100dvh; min-height: 36rem; overflow: hidden; }
+.full .rise { --mask: linear-gradient(transparent 10%, rgb(0 0 0 / .3) 34%, #000 49%); position: absolute; inset: 0; margin: 0; -webkit-mask-image: var(--mask); mask-image: var(--mask); }
+.full .rise img { height: 100%; max-height: none; aspect-ratio: auto; object-position: 50% 0; }
+
+/* A hung look: two photographs and a plain line. */
+.wide img { aspect-ratio: 3 / 2; max-height: max(100vh, 34rem); max-height: max(100dvh, 34rem); object-fit: cover; object-position: var(--at, 50% 0); }
+figcaption { padding: calc(var(--u) / 4) var(--pad) 0; }
+.wide figcaption, .opening figcaption { padding-bottom: calc(var(--u) / 4); }
+.hung { padding: var(--u) var(--pad); }
+.founder { padding-bottom: 0; }
+.pair { display: grid; grid-template-columns: repeat(2, min(36vw, 52vh)); justify-content: center; gap: clamp(1rem, 3.5vw, 3.5rem); }
+.pair.one { grid-template-columns: min(80vw, 54vh); }
+.pair img { aspect-ratio: 2 / 3; object-fit: cover; }
+
+/* Two doors */
+.two { display: grid; grid-template-columns: 1fr 1fr; }
+.door { position: relative; display: flex; flex-direction: column; height: 100vh; height: 100dvh; min-height: 34rem; max-height: 68vw; padding-top: calc(var(--u) / 1.6); overflow: hidden; }
+.door h2 { position: relative; z-index: 1; }
+.door h2 span { border-bottom: 1px solid transparent; transition: border-color .5s; }
+.door:hover h2 span, .door:focus-visible h2 span { border-color: currentColor; }
+.door:focus-visible { outline-offset: -10px; }
+.door .rise { flex: 1; min-height: 0; margin-top: calc(var(--u) / -5); }
+.door img { height: 100%; object-fit: cover; object-position: var(--at, 50% 0); transition: transform 1.6s var(--ease); transform-origin: 50% 100%; }
+.door:hover img { transform: scale(1.025); }
+
+/* Quiet words */
+.words { padding: var(--u) var(--pad); }
+.words > * + * { margin-top: calc(var(--u) / 4); }
+.words h2 + p { margin-top: calc(var(--u) / 5); }
+.beliefs > * + * { margin-top: calc(var(--u) / 2); }
+
+/* The plate */
+.plate { max-width: 96rem; margin-inline: auto; padding: calc(var(--u) / 2) clamp(1rem, 3vw, 3rem) calc(var(--u) / 2); border: 1px solid; }
+.plate-room { padding: 0 var(--pad) var(--u); }
+.plate section + section { margin-top: calc(var(--u) / 2); }
+.plate ul { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--u) / 5) 0; margin-top: calc(var(--u) / 8); }
+.plate li { width: calc(100% / 9); padding-inline: clamp(.25rem, .5vw, .5rem); font-size: 1rem; line-height: 1.3; }
+.plate img { aspect-ratio: 1 / var(--h, 1); object-fit: cover; object-position: 50% var(--y, 50%); margin-bottom: .5rem; filter: drop-shadow(0 0 .3px var(--navy)); }
+.plate span { display: block; }
+.plate span span { display: inline; white-space: nowrap; }
+
+/* Enquire */
+form { display: grid; gap: calc(var(--u) / 4); width: min(100%, 30rem); margin-inline: auto; }
+label { display: block; }
+input, textarea { display: block; width: 100%; padding: .6rem 0; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: none; color: inherit; font: inherit; text-align: center; }
+textarea { min-height: 7rem; resize: none; field-sizing: content; }
+input:focus-visible, textarea:focus-visible { outline: 0; border-color: var(--tan); box-shadow: 0 1px 0 var(--tan); }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.send { justify-self: center; min-height: 3.25rem; padding: .5rem 2.5rem .6rem; background: var(--tan); color: #1d2433; font-weight: 500; transition: background-color .4s; }
+.send:hover { background: #dda073; }
+output { display: block; min-height: 1.6em; text-wrap: balance; }
+
+/* Footer: the header, turned upside down */
+.foot { padding: calc(var(--u) / 2) var(--pad) calc(var(--u) / 2.5); }
+.foot .insta { display: inline-flex; gap: 1rem; align-items: center; min-height: 3.5rem; margin-top: calc(var(--u) / 2.5); font-size: 1.5rem; }
+.foot .insta svg { width: 2.5rem; height: 2.5rem; }
+.foot .logo { margin-top: calc(var(--u) / 2.5); color: var(--tan); }
+
+@media (max-width: 1100px) { .plate ul { max-width: 30rem; margin-inline: auto; } .plate li { width: calc(100% / 3); } }
+@media (max-aspect-ratio: 1/1) { .full .rise { --mask: linear-gradient(transparent 12%, rgb(0 0 0 / .4) 18%, #000 23%); } }
+@media (max-width: 760px) {
+  :root { --head: 10.25rem; }
+  :root:not(.js) { --head: 12.5rem; }
+  .js .menu { display: block; position: absolute; top: 1.4rem; left: calc(var(--pad) - .5rem); min-height: 2.75rem; padding: 0 .5rem; }
+  .doors-nav { flex-wrap: wrap; gap: .25rem 1.5rem; }
+  .head .last { position: static; }
+  .js .head nav { display: none; }
+  .js .open { position: fixed; inset: 0; overflow: auto; background: var(--navy); color: #ecebed; }
+  .js .open nav { display: grid; min-height: calc(100% - 6rem); place-items: center; margin: 0; padding: 1rem 0 5rem; }
+  .js .open .doors-nav { flex-direction: column; gap: 1.25rem; font-size: 2.125rem; font-weight: 300; line-height: 1.3; }
+  .foot .doors-nav { flex-direction: column; align-items: center; gap: .35rem; }
+  .pair { grid-template-columns: min(100%, 24rem); gap: 1rem; }
+  .opening .rise img, .wide img { aspect-ratio: 4 / 5; }
+  .full .rise { --mask: linear-gradient(transparent 2%, rgb(0 0 0 / .35) 12%, #000 19%); top: 10rem; }
+  .full .rise img { aspect-ratio: auto; }
+  .door { height: 74vh; height: 74svh; max-height: 36rem; min-height: 26rem; }
+  .plate { padding-inline: .5rem; }
+}
+.js.locked { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .7s; }
+  .head .logo { view-transition-name: logo; }
+  .opening .rise img { animation: arrive 1.5s .1s var(--ease) both; }
+  @keyframes arrive { from { opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
