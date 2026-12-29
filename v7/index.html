@@ -110,6 +110,10 @@ a { color: inherit; }
 .stripes :checked + span img { opacity: 1; visibility: visible; transition-delay: 0s; }
 .stripes :focus-visible + span { outline: 2px solid var(--ink); outline-offset: 5px; }
 
+/* Phones only: the name and two arrows sit right under the photograph */
+.under { display: contents; }
+.turn, .how { display: none; }
+
 /* Founder: the same stripes, colours reversed at the join */
 .founder { --ground: var(--ash); --chalk: rgb(41 51 70 / .24); --shade: rgb(41 51 70 / .3); --from: calc(var(--p) * 4 + var(--shot) + 1px); --plain: 100%; display: grid; grid-template-columns: calc(var(--p) * 3) var(--shot) 1fr; align-items: center; color: var(--navy); }
 .founder .shot { grid-column: 2; }
@@ -190,6 +194,22 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
   .looks .switch { margin: .7rem 0 0 var(--p); }
   .stripes { --shot: calc(round(down, 100cqw, var(--p)) - var(--p) * 7); --gap: 0px; --tall: 2.45; margin-top: calc(var(--p) * .5); padding: calc(var(--drop) + var(--p)) 0 calc(var(--drop) + var(--p)) var(--p); background: linear-gradient(90deg, var(--chalk) 1px, transparent 1px) 0 0 / var(--p) 100%, var(--deep); clip-path: polygon(0 var(--drop), 100% 0, 100% 100%, 0 100%); }
   .stripes img { object-position: var(--at, 50%) 50%; }
+  .stripes { padding-bottom: 0; touch-action: pan-y pinch-zoom; }
+  /* heading, photograph, name and arrows fit on one screen together */
+  .stripes label { height: clamp(340px, 100svh - 18.4rem, var(--shot) * var(--tall)); }
+  .stripes span { width: 12px; transform-origin: 0 0; }
+  .stripes label, .turn button { -webkit-tap-highlight-color: transparent; }
+  .under { --row: 3.4rem; display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0 0 calc(var(--drop) + var(--p)) var(--p); background: linear-gradient(90deg, var(--chalk) 1px, transparent 1px) 0 0 / var(--p) 100%, var(--deep); }
+  .under > * { background: var(--deep); }
+  .under .name { align-self: stretch; display: flex; align-items: center; min-height: var(--row); padding: .5rem .8rem .2rem 0; line-height: 1.4; }
+  .turn { align-self: stretch; display: flex; align-items: center; padding: .5rem calc(var(--p) - 9px) .2rem 0; }
+  .turn button { display: grid; place-items: center; width: 44px; min-width: 0; height: 44px; margin: 0; padding: 0; border: 0; color: var(--ink); background: none; cursor: pointer; transition: opacity .3s, translate .3s var(--ease); }
+  .turn button:active { translate: 0 1px; }
+  .turn button:disabled { opacity: .35; cursor: default; }
+  .how { display: block; grid-column: 1 / 3; padding: 0 0 .7rem; color: rgb(242 239 240 / .74); font-size: .95rem; transition: opacity .5s; }
+  .looks.used .how { opacity: 0; }
+  .length.looks { padding-bottom: calc(var(--drop) + var(--p)); }
+  .looks::after { content: ""; display: block; height: calc(var(--drop) + var(--p) * 1.5); margin-top: calc(var(--drop) * -1); position: relative; background: var(--navy); clip-path: polygon(0 var(--drop), 100% 0, 100% 100%, 0 100%); }
 
   .looks { margin-top: calc(var(--p) * -1); clip-path: none; }
   .looks::before { display: none; }
@@ -224,7 +244,10 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 
 @media (max-width: 559px) { .cloth { --p: 26px; } }
 
+@keyframes peek { 0%, 100% { transform: none; } 45% { transform: scaleX(1.9); } }
 @media (prefers-reduced-motion: no-preference) {
+  /* the first time the looks come into view, the closed stripes part one after another and close again */
+  .hint .stripes label:not(:has(:checked)) span { animation: peek .95s ease-in-out calc(.35s + var(--i) * .13s) both; }
   .view .jacket { animation: part 2.2s cubic-bezier(.7, 0, .12, 1) .25s both; }
   @keyframes part { from { transform: translateX(calc(var(--x) * -1)); } }
 }
@@ -270,7 +293,11 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
       <label><input type="radio" name="look-men" aria-label="Checked bandi in navy"><span style="background-image: url(stripe-navy.webp)"><img src="../assets/photos/nehru.webp" srcset="../assets/photos/nehru-700.webp 700w, ../assets/photos/nehru.webp 1400w" sizes="(max-width: 900px) 50vw, 31vw" width="1400" height="2100" loading="lazy" alt="Man in a navy checked bandi over a black shirt" style="--at: 50%"></span></label>
       <label><input type="radio" name="look-men" aria-label="Overshirt and trousers in moss"><span style="background-image: url(stripe-moss.webp)"><img src="../assets/photos/lime.webp" srcset="../assets/photos/lime-700.webp 700w, ../assets/photos/lime.webp 1400w" sizes="(max-width: 900px) 50vw, 31vw" width="1400" height="2100" loading="lazy" alt="Man in a moss overshirt and matching trousers" style="--at: 45%"></span></label>
     </fieldset>
-    <p class="name lap" aria-live="polite">Double-breasted tuxedo in ivory</p>
+    <div class="under">
+      <p class="name" aria-live="polite">Double-breasted tuxedo in ivory</p>
+      <div class="turn"><button type="button" aria-label="Previous look"><svg viewBox="0 0 256 256" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H54.49l61.75,61.76a6,6,0,1,1-8.48,8.48l-72-72a6,6,0,0,1,0-8.48l72-72a6,6,0,0,1,8.48,8.48L54.49,122H216A6,6,0,0,1,222,128Z"/></svg></button><button type="button" aria-label="Next look"><svg viewBox="0 0 256 256" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"/></svg></button></div>
+      <p class="how">Swipe the photo or tap a stripe</p>
+    </div>
   </section>
 
   <section class="length choices" id="choices">
@@ -332,7 +359,27 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 <script>
 const looks = document.querySelector('.looks'), name = looks.querySelector('.name');
 const say = () => { name.textContent = looks.querySelector(looks.querySelector('#men').checked ? '.men :checked' : '.women :checked').getAttribute('aria-label'); };
-looks.addEventListener('change', say);
+const set = () => [...looks.querySelectorAll(looks.querySelector('#men').checked ? '.men input' : '.women input')];
+const turns = looks.querySelectorAll('.turn button'), at = () => set().findIndex(i => i.checked);
+const step = by => { const next = set()[at() + by]; if (next) next.click(); };
+const ends = () => { turns[0].disabled = at() === 0; turns[1].disabled = at() === set().length - 1; };
+looks.addEventListener('change', e => { say(); ends(); if (e.target.name !== 'who') looks.classList.add('used'); });
+turns.forEach((b, i) => b.addEventListener('click', () => step(i ? 1 : -1)));
+looks.querySelectorAll('.stripes').forEach(f => {
+  // a sideways swipe on a phone opens the next stripe
+  let from, swiped = false;
+  f.querySelectorAll('span').forEach((s, i) => s.style.setProperty('--i', i));
+  f.addEventListener('pointerdown', e => { from = e.pointerType === 'mouse' ? null : e; });
+  f.addEventListener('pointercancel', () => { from = null; });
+  f.addEventListener('pointerup', e => {
+    if (!from) return;
+    const x = e.clientX - from.clientX, y = e.clientY - from.clientY; from = null;
+    if (Math.abs(x) < 34 || Math.abs(x) < Math.abs(y) * 1.3) return;
+    step(x < 0 ? 1 : -1); swiped = true; setTimeout(() => { swiped = false; }, 80);
+  });
+  f.addEventListener('click', e => { if (swiped) { e.preventDefault(); e.stopPropagation(); } }, true);
+});
+new IntersectionObserver((seen, o) => { if (seen.some(x => x.isIntersecting)) { o.disconnect(); if (matchMedia('(max-width: 760px), (max-width: 900px) and (orientation: portrait)').matches && !looks.classList.contains('used')) looks.classList.add('hint'); } }, { threshold: .55 }).observe(looks.querySelector('.women'));
 let wait;
 looks.querySelectorAll('.stripes label').forEach(l => {
   const input = l.querySelector('input');
@@ -340,7 +387,7 @@ looks.querySelectorAll('.stripes label').forEach(l => {
   l.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') wait = setTimeout(() => input.checked || input.click(), 180); });
   l.addEventListener('pointerleave', () => clearTimeout(wait));
 });
-say();
+say(); ends();
 document.querySelector('form').addEventListener('submit', e => { e.preventDefault(); document.querySelector('output').textContent = 'This is a design preview, so nothing was sent.'; });
 </script>
 </body>
